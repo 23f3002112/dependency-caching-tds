@@ -1,0 +1,28 @@
+name: CI Cache Test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  cache-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Cache step (REQUIRED)
+      - name: Cache dependencies
+        id: cache-c218c49
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache
+            node_modules
+            .venv
+          key: cache-c218c49
+
+      # REQUIRED STEP NAME
+      - name: prime-cache-c218c49
+        run: echo "Cache hit? ${{ steps.cache-c218c49.outputs.cache-hit }}"
